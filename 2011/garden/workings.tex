@@ -1,0 +1,70 @@
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{braket}
+
+\begin{document}
+
+\[
+    N_\text{max}, M_\text{max}, Q_\text{max}, K_\text{max}
+    \in \mathbb{N}^+, \quad N_\text{max} \geq 2
+\]
+
+\[ n \in \set{2, 3, \dots, N_\text{max}} \]
+\[ m \in \set{1, 2, \dots, M_\text{max}} \]
+\[ q \in \set{1, 2, \dots, Q_\text{max}} \]
+
+\[ F = \set{0, 1, \dots, n - 1} \]
+\[ T = \set{0, 1, \dots, m - 1} \]
+\[ G = \set{0, 1, \dots, q - 1} \]
+
+\[ p \in F \]
+
+\[ r \colon T \hookrightarrow \binom{F}{2} \]
+\[ \forall f \in F, \, \exists t \in T : f \in r(t) \]
+
+\[ g \colon G \to \set{1, 2, \dots, K_\text{max}} \]
+
+\[ t_\text{all}(f) = \set{t \in T \mid f \in r(t) } \]
+
+\[ t_\text{best}(f) = \min{(t_\text{all} (f))} \]
+
+\[
+    t_\text{runner} (f) =
+    \begin{cases}
+        t_\text{best}(f)
+        &
+        \text{if } \left| t_\text{all}(f) \right| = 1
+        \\
+        \min{(t_\text{all}(f)
+        \setminus \set{t_\text{best}(f)})}
+        &
+        \text{if } \left| t_\text{all}(f) \right| > 1
+    \end{cases}
+\]
+
+\[
+    t_\text{next}(f, b) =
+    b \cdot t_\text{runner}(f) + (1 - b) \cdot t_\text{best}(f)
+\]
+
+\[
+    f_\text{next}(f, b) \in
+    r(t_\text{next}(f, b) \setminus \set{f})
+\]
+
+\[
+    b_\text{next}(f, b) = [t_\text{next}(f, b)
+    = t_\text{best}(f_\text{next}(f, b))]
+\]
+
+\[ S(\set{f, b}) = \set{f_\text{next}(f, b), b_\text{next}(f, b)} \]
+
+\[ e(f, k) = (S^{(k)}(\set{f, \text{false}}))_0 \]
+
+\[ l(p, k) = |\set{f \in [0, n - 1] \mid e(f, k) = p}| \]
+
+\[ A = (l(p, g(n)))_{n \in [0, q - 1]} \]
+
+\end{document}
