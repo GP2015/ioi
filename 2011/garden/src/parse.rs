@@ -1,5 +1,16 @@
 use core::slice;
-use std::hint;
+
+const USE_UNSAFE_ASSERT: bool = true;
+
+macro_rules! my_assert {
+    ($cond:expr) => {
+        if USE_UNSAFE_ASSERT {
+            unsafe { std::hint::assert_unchecked($cond) }
+        } else {
+            assert!($cond)
+        }
+    };
+}
 
 use crate::RawArgs;
 
@@ -24,30 +35,23 @@ impl ParsedArgs {
             g: unsafe { slice::from_raw_parts(g.cast(), q) },
         };
 
-        assert((2..150_001).contains(&parsed.n));
-        assert((1..150_001).contains(&m));
-        assert((0..150_000).contains(&parsed.p));
-        assert((1..2_001).contains(&q));
+        my_assert!((2..150_001).contains(&parsed.n));
+        my_assert!((1..150_001).contains(&m));
+        my_assert!((0..150_000).contains(&parsed.p));
+        my_assert!((1..2_001).contains(&q));
 
-        assert(parsed.r.len() == m);
-        assert(parsed.g.len() == q);
+        my_assert!(parsed.r.len() == m);
+        my_assert!(parsed.g.len() == q);
 
         for row in parsed.r {
-            assert((0..150_000).contains(&row[0]));
-            assert((0..150_000).contains(&row[1]));
+            my_assert!((0..150_000).contains(&row[0]));
+            my_assert!((0..150_000).contains(&row[1]));
         }
 
         for val in parsed.g {
-            assert((1..1_000_000_001).contains(val));
+            my_assert!((1..1_000_000_001).contains(val));
         }
 
         parsed
-    }
-}
-
-fn assert(cond: bool) {
-    // SAFETY: Data must follow spec
-    unsafe {
-        hint::assert_unchecked(cond);
     }
 }
