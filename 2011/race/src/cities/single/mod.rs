@@ -1,6 +1,7 @@
 mod out;
 
-use crate::solution::cities::single::out::HighwayOutInfo;
+use crate::cities::single::out::HighwayOutInfo;
+use alloc::vec::Vec;
 
 #[derive(Clone)]
 pub struct CityInfo {
@@ -8,7 +9,7 @@ pub struct CityInfo {
 }
 
 impl CityInfo {
-    pub fn new() -> Self {
+    pub const fn new() -> Self {
         Self {
             outbound_routes: Vec::new(),
         }

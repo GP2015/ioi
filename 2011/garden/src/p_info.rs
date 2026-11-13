@@ -1,4 +1,5 @@
 use crate::passed_map::PassedMap;
+use alloc::{boxed::Box, vec};
 
 #[derive(Clone, Debug, Default)]
 pub struct Info {
@@ -7,7 +8,7 @@ pub struct Info {
     pub best_in: bool,
 }
 
-pub fn create(graph: &[u32], n: u32, p: u32) -> &[Info] {
+pub fn create(graph: &[u32], n: u32, p: u32) -> Box<[Info]> {
     let len = graph.len();
     let mut found = vec![false; len].into_boxed_slice();
     let mut info = vec![Info::default(); len].into_boxed_slice();
@@ -69,5 +70,5 @@ pub fn create(graph: &[u32], n: u32, p: u32) -> &[Info] {
         }
     }
 
-    Box::leak(info)
+    info
 }

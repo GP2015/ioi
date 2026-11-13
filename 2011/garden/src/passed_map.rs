@@ -1,3 +1,5 @@
+use alloc::{boxed::Box, vec, vec::Vec};
+
 pub struct PassedMap {
     steps_data: Box<[Option<u32>]>,
     states: Vec<u32>,

@@ -1,5 +1,4 @@
 use getset::CopyGetters;
-use no_panic::no_panic;
 
 #[derive(Clone, Copy, CopyGetters)]
 pub struct HighwayOutInfo {
@@ -12,8 +11,7 @@ pub struct HighwayOutInfo {
 }
 
 impl HighwayOutInfo {
-    #[no_panic]
-    pub fn from(highway: u32, highway_length: u32, next_city: u32) -> Self {
+    pub const fn from(highway: u32, highway_length: u32, next_city: u32) -> Self {
         Self {
             highway,
             highway_length,

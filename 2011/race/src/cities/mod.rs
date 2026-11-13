@@ -1,6 +1,7 @@
 mod single;
 
-use crate::solution::cities::single::CityInfo;
+use crate::cities::single::CityInfo;
+use alloc::{vec, vec::Vec};
 
 pub struct Cities {
     cities: Vec<CityInfo>,

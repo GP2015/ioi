@@ -17,8 +17,11 @@
 // Trails in `r` are ordered by beauty (precedence),
 // hence why the below formula works.
 
-pub fn create(n: u32, r: &[[u32; 2]]) -> &'static [u32] {
+use alloc::{boxed::Box, vec};
+
+pub fn create(n: u32, r: &[[u32; 2]]) -> Box<[u32]> {
     let len = n as usize * 2;
+
     let mut graph = vec![0; len].into_boxed_slice();
     let mut found = vec![false; len].into_boxed_slice();
 
@@ -42,5 +45,5 @@ pub fn create(n: u32, r: &[[u32; 2]]) -> &'static [u32] {
         }
     }
 
-    Box::leak(graph)
+    graph
 }
