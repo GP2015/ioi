@@ -1,0 +1,16 @@
+build:
+    RUSTFLAGS="-Ctarget-cpu=native" cargo build --release
+
+run program folder: build
+    for f in test_data/{{program}}/{{folder}}/*; do \
+        echo "Running $f..."; \
+        ./target/release/{{program}} < $f; \
+    done
+
+test program folder file: build
+    echo "Running test_data/{{program}}/{{folder}}/grader.in.{{file}}";
+    ./target/release/{{program}} < test_data/{{program}}/{{folder}}/grader.in.{{file}}
+
+clean:
+    cargo clean
+    rm -rf build
