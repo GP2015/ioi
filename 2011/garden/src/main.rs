@@ -30,11 +30,9 @@ pub fn main() {
     let clock_begin = Instant::now();
     let answers = garden::count_routes(n, p, &r, &g);
     let time_spent = clock_begin.elapsed();
-    println!("Time: {time_spent:?} seconds");
+    println!("Time: {time_spent:?}");
 
-    if answers.eq(&solutions) {
-        println!("Correct.");
-    } else {
+    if answers != solutions {
         println!("Incorrect.\nExpected: {solutions:?}\nReturned: {answers:?}");
     }
 }

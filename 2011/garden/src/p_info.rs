@@ -1,7 +1,7 @@
 use crate::passed_map::PassedMap;
 use alloc::{boxed::Box, vec};
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Copy, Debug, Default)]
 pub struct Info {
     pub hits_p: bool,
     pub steps: u32,
@@ -20,24 +20,12 @@ pub fn create(graph: &[u32], n: u32, p: u32) -> Box<[Info]> {
             continue;
         }
 
-        let mut curr_head = u32::try_from(head).unwrap();
+        let mut curr_head = head as u32;
         let mut step_counter = 0;
 
         pmap.clear();
 
         loop {
-            if curr_head >> 1 == p {
-                for (r_state, r_steps) in pmap.iter() {
-                    found[r_state as usize] = true;
-                    info[r_state as usize] = Info {
-                        hits_p: true,
-                        steps: step_counter - r_steps,
-                        best_in: curr_head & 1 == 1,
-                    };
-                }
-                break;
-            }
-
             if found[curr_head as usize] {
                 if info[curr_head as usize].hits_p {
                     for (r_state, r_steps) in pmap.iter() {
@@ -67,6 +55,18 @@ pub fn create(graph: &[u32], n: u32, p: u32) -> Box<[Info]> {
 
             curr_head = graph[curr_head as usize];
             step_counter += 1;
+
+            if curr_head >> 1 == p {
+                for (r_state, r_steps) in pmap.iter() {
+                    found[r_state as usize] = true;
+                    info[r_state as usize] = Info {
+                        hits_p: true,
+                        steps: step_counter - r_steps,
+                        best_in: curr_head & 1 == 1,
+                    };
+                }
+                break;
+            }
         }
     }
 

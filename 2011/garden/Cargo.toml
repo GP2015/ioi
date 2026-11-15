@@ -6,5 +6,3 @@ edition.workspace = true
 [dependencies]
 itertools.workspace = true
 mimalloc.workspace = true
-paste.workspace = true
-rayon.workspace = true
