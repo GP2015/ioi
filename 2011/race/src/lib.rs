@@ -1,5 +1,4 @@
 #![no_std]
-#![warn(clippy::pedantic, clippy::nursery)]
 #![allow(clippy::cast_possible_truncation)]
 
 extern crate alloc;

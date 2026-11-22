@@ -1,4 +1,3 @@
-#![warn(clippy::pedantic, clippy::nursery)]
 #![allow(clippy::many_single_char_names)]
 
 use itertools::Itertools;

@@ -1,4 +1,3 @@
-#![warn(clippy::pedantic, clippy::nursery)]
 #![allow(clippy::missing_panics_doc, clippy::many_single_char_names)]
 
 use itertools::Itertools;
