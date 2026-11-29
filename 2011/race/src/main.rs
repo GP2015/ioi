@@ -1,11 +1,10 @@
 #![allow(clippy::many_single_char_names)]
 
-use itertools::Itertools;
-use mimalloc::MiMalloc;
-
 #[global_allocator]
 static GLOBAL: MiMalloc = MiMalloc;
 
+use itertools::Itertools;
+use mimalloc::MiMalloc;
 use std::{
     io::{self, Read},
     iter,

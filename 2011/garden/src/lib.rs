@@ -5,7 +5,6 @@
     clippy::similar_names
 )]
 extern crate alloc;
-// extern crate std;
 
 mod graph;
 mod p_info;
