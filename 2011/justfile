@@ -1,5 +1,5 @@
 build:
-    RUSTFLAGS="-Ctarget-cpu=native" cargo build --release
+    RUSTFLAGS="-C target-cpu=native" cargo build --release
 
 run program folder: build
     for f in test_data/{{program}}/{{folder}}/*; do \
